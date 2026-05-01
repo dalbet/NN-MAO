@@ -1,0 +1,46 @@
+{
+  "servers": {
+    "cloudReasoning": {
+      "command": "python3",
+      "args": ["./mcp_servers/cloud_reasoning_server.py"],
+      "env_keys": ["CLOUD_API_BASE_URL", "CLOUD_API_KEY", "CLOUD_REASONING_MODEL_ID", "MCP_MOCK"],
+      "default_tool": "reasoning_chat"
+    },
+    "cloudVision": {
+      "command": "python3",
+      "args": ["./mcp_servers/cloud_vision_server.py"],
+      "env_keys": ["CLOUD_API_BASE_URL", "CLOUD_API_KEY", "CLOUD_VISION_MODEL_ID", "MCP_MOCK"],
+      "default_tool": "vision_understand"
+    },
+    "edgeReasoning": {
+      "command": "python3",
+      "args": ["./mcp_servers/edge_reasoning_server.py"],
+      "env_keys": ["EDGE_API_BASE_URL", "EDGE_API_KEY", "EDGE_REASONING_MODEL_ID", "MCP_MOCK"],
+      "default_tool": "reasoning_chat"
+    },
+    "edgeVision": {
+      "command": "python3",
+      "args": ["./mcp_servers/edge_vision_server.py"],
+      "env_keys": ["EDGE_API_BASE_URL", "EDGE_API_KEY", "EDGE_VISION_MODEL_ID", "MCP_MOCK"],
+      "default_tool": "vision_understand"
+    },
+    "deviceReasoning": {
+      "command": "python3",
+      "args": ["./mcp_servers/device_reasoning_server.py"],
+      "env_keys": ["DEVICE_API_BASE_URL", "DEVICE_API_KEY", "DEVICE_REASONING_MODEL_ID", "MCP_MOCK"],
+      "default_tool": "reasoning_chat"
+    },
+    "deviceVision": {
+      "command": "python3",
+      "args": ["./mcp_servers/device_vision_server.py"],
+      "env_keys": ["DEVICE_API_BASE_URL", "DEVICE_API_KEY", "DEVICE_VISION_MODEL_ID", "MCP_MOCK"],
+      "default_tool": "vision_understand"
+    },
+    "localWorkflow": {
+      "command": "python3",
+      "args": ["./mcp_servers/local_workflow_server.py"],
+      "env_keys": ["MCP_MOCK"],
+      "default_tool": null
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: Jetson Robot HTTP
+  description: control a jetson-hosted simulated robot arm through a bundled local python bridge. use when the user mentions a robot arm, robotic arm, manipulator, 机械臂, 机械手, 机器人手臂, 抓取, 放到, 打开抽屉, 查看场景, 桌子上有什么, 当前状态, 重置机器人, reset, reset robot, 复位, 归位, or gives a natural-language robot goal such as heating cheese or placing objects. trigger on natural-language robot requests even when the user does not explicitly mention the skill name. for robot reset, status, scene inspection, supported task lookup, and natural-language robot goals, use the bundled bridge directly instead of telling the user to run openclaw commands manually.
+  category: automation

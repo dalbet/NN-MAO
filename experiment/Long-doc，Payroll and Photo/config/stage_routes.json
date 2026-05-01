@@ -1,0 +1,4 @@
+{
+  "deprecated": true,
+  "message": "This file is no longer used for stage-to-site control. Edit config/mcp_route_profiles.json instead. Use --route-profile for named presets and --override task.stage=<server>.<tool>[:model] for temporary command-line overrides."
+}

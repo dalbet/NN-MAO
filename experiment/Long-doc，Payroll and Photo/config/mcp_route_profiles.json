@@ -1,0 +1,461 @@
+{
+  "profiles": {
+    "default": {
+      "payroll_avg_salary": {
+        "inspect_schema_local": {
+          "target": "local",
+          "site": "edge",
+          "local_tool": "inspect_payroll_directory",
+          "note": "本地扫描工资表目录、表头和样本，不调用远端模型。"
+        },
+        "codegen": {
+          "target": "local",
+          "site": "edge",
+          "local_tool": "prepare_payroll_extraction_plan",
+          "note": "本地准备信息提取计划：确定相关字段（如 department/salary）与抽取规则，不调用模型。"
+        },
+        "execute_and_report_local": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "note": "local+edge：本地先做信息提取，再把相关结构化数据发送给边侧模型分析并生成管理报告。"
+        }
+      },
+      "longdoc_review": {
+        "parse_and_scan_local": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "note": "local+边侧轻量预处理：本地切块 + 边侧短 JSON（大纲/关键词/抽样一行摘要）；长生成在下一阶段云端。"
+        },
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMAX-M2.1",
+          "note": "默认使用云端推理 MCP 做长文审阅与总结。"
+        }
+      },
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeVision",
+          "tool": "vision_understand",
+          "model": "qwen3-vl-30b-fp8",
+          "note": "主实验对照：全流程边侧 MCP。"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "qwen-plus",
+          "note": "主实验对照：拍照搜题全流程云端。"
+        }
+        }
+    },
+    "all_edge": {
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeVision",
+          "tool": "vision_understand",
+          "model": "qwen3-vl-30b-fp8"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "qwen3-vl-30b-fp8"
+        }
+      },
+      "longdoc_review": {
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4"
+        }
+      }
+    },
+    "device_reasoning": {
+      "photo_math": {
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "device",
+          "server": "deviceReasoning",
+          "tool": "reasoning_chat",
+          "model": "Qwen3-4B-Instruct-2507"
+        }
+      },
+      "longdoc_review": {
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "device",
+          "server": "deviceReasoning",
+          "tool": "reasoning_chat",
+          "model": "Qwen3-4B-Instruct-2507"
+        }
+      }
+    },
+    "ours": {},
+    "photo_rule_based_r1": {
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "device",
+          "server": "deviceVision",
+          "tool": "vision_understand",
+          "model": "Qwen2.5-VL-3B-Instruct",
+          "note": "图片表格方案：rule based / R1。阶段1为输入采集与预处理（不走模型），阶段2在端侧进行图片理解。"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "qwen3-vl-30b-fp8",
+          "note": "图片表格方案：rule based / R1。阶段3未配置（表格为 '/'），将解题阶段放在边侧。"
+        }
+      }
+    },
+    "photo_no_fold_r1": {
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeVision",
+          "tool": "vision_understand",
+          "model": "qwen3-vl-30b-fp8",
+          "note": "图片表格方案：no fold / R1。阶段1为输入采集与预处理（不走模型），阶段2在边侧做图片理解与题面提取。"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "qwen-plus",
+          "note": "图片表格方案：no fold / R1。阶段3在云端做解题推理与答案输出。"
+        }
+      }
+    },
+    "longdoc_discrete_vector_r1": {
+      "longdoc_review": {
+        "parse_and_scan_local": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMAX-M2.5",
+          "note": "长文档表格方案：discrete vector / R1。阶段1为文档接入与切分（不走模型），阶段2云端提取关键信息。"
+        },
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "note": "长文档表格方案：discrete vector / R1。阶段3在边侧做摘要与答案组织。"
+        }
+      }
+    },
+    "longdoc_always_fold_r1": {
+      "longdoc_review": {
+        "parse_and_scan_local": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "longdoc_full_preprocess": true,
+          "note": "长文档表格方案：always-fold / R1。阶段1本地仅读文件切块；边侧 MCP 全文预处理（outline/关键词/逐块摘要），阶段2云端审阅定稿。"
+        },
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMAX-M2.5",
+          "note": "长文档表格方案：always-fold / R1。阶段3在云端做摘要与答案组织。"
+        }
+      }
+    },
+    "payroll_rule_based_r1": {
+      "payroll_avg_salary": {
+        "inspect_schema_local": {
+          "target": "local",
+          "site": "edge",
+          "local_tool": "inspect_payroll_directory",
+          "note": "工资表方案：rule based / R1。阶段1为本地文件分析（不走模型）。"
+        },
+        "codegen": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "note": "工资表方案：rule based / R1。阶段1本地信息提取后，阶段2在边侧 MCP 做数据处理计算（部门聚合→平均工资 JSON）。"
+        },
+        "execute_and_report_local": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMAX-M2.5",
+          "note": "工资表方案：rule based / R1。阶段3将本地提取的相关数据交给云端模型分析并生成报告。"
+        }
+      }
+    },
+    "cloud_only": {
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudVision",
+          "tool": "vision_understand",
+          "model": "Qwen-VL-Plus",
+          "note": "主实验对照：视觉与推理均在云端 MCP。"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMAX-M2.1",
+          "note": "主实验对照：拍照搜题全流程云端。"
+        }
+      },
+      "longdoc_review": {
+        "parse_and_scan_local": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1",
+          "note": "云端全文预处理"
+          },
+        "review_and_finalize": {
+          "review_and_finalize": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4"
+          }
+        }
+      },
+      "payroll_avg_salary": {
+        "codegen": {
+          "target": "local",
+          "site": "edge",
+          "local_tool": "prepare_payroll_extraction_plan",
+          "note": "案例分析：阶段2改为本地信息提取计划准备（不调用模型）。"
+        },
+        "execute_and_report_local": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMAX-M2.5",
+          "note": "cloud_only：将本地提取后的相关数据发送给云端模型分析并生成报告。"
+        }
+      }
+    },
+    "edge_only": {
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeVision",
+          "tool": "vision_understand",
+          "model": "qwen3-vl-30b-fp8",
+          "note": "主实验对照：全流程边侧 MCP。"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "qwen3-vl-30b-fp8",
+          "note": "主实验对照：全流程边侧 MCP。"
+        }
+      },
+      "longdoc_review": {
+        "parse_and_scan_local": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "note": "local+edge：本地切块 + 边侧模型结构化扫描（敏感识别/大纲/一行摘要）。"
+        },
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "note": "主实验对照：长文档推理在边侧。"
+        }
+      },
+      "payroll_avg_salary": {
+        "codegen": {
+          "target": "local",
+          "site": "edge",
+          "local_tool": "prepare_payroll_extraction_plan",
+          "note": "案例分析：阶段2改为本地信息提取计划准备（不调用模型）。"
+        },
+        "execute_and_report_local": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "note": "全边侧：将本地提取后的相关数据发送给边侧模型分析并生成报告。"
+        }
+      }
+    },
+    "device_only": {
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "device",
+          "server": "deviceVision",
+          "tool": "vision_understand",
+          "model": "Qwen2.5-VL-3B-Instruct",
+          "note": "主实验对照：全流程端侧 MCP。"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "device",
+          "server": "deviceReasoning",
+          "tool": "reasoning_chat",
+          "model": "Qwen2.5-VL-3B-Instruct",
+          "note": "主实验对照：全流程端侧 MCP。"
+        }
+      },
+      "longdoc_review": {
+        "parse_and_scan_local": {
+          "target": "mcp",
+          "site": "device",
+          "server": "deviceReasoning",
+          "tool": "reasoning_chat",
+          "model": "Qwen3-4B-Instruct-2507",
+          "note": "local+device：本地切块 + 端侧模型结构化扫描（敏感识别/大纲/一行摘要）。"
+        },
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "device",
+          "server": "deviceReasoning",
+          "tool": "reasoning_chat",
+          "model": "Qwen3-4B-Instruct-2507",
+          "note": "主实验对照：长文档推理在端侧。"
+        }
+      },
+      "payroll_avg_salary": {
+        "codegen": {
+          "target": "local",
+          "site": "device",
+          "local_tool": "prepare_payroll_extraction_plan",
+          "note": "案例分析：阶段2改为本地信息提取计划准备（不调用模型）。"
+        },
+        "execute_and_report_local": {
+          "target": "mcp",
+          "site": "device",
+          "server": "deviceReasoning",
+          "tool": "reasoning_chat",
+          "model": "Qwen3-4B-Instruct-2507",
+          "note": "全端侧：将本地提取后的相关数据发送给端侧模型分析并生成报告。"
+        }
+      }
+    },
+    "control_single_site_edge": {
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeVision",
+          "tool": "vision_understand",
+          "model": "qwen3-vl-30b-fp8"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "qwen3-vl-30b-fp8"
+        }
+      },
+      "longdoc_review": {
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4"
+        }
+      },
+      "payroll_avg_salary": {
+        "codegen": {
+          "target": "local",
+          "site": "edge",
+          "local_tool": "prepare_payroll_extraction_plan",
+          "note": "对照组：阶段2改为本地信息提取计划准备（不调用模型）。"
+        },
+        "execute_and_report_local": {
+          "target": "mcp",
+          "site": "edge",
+          "server": "edgeReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1-NVFP4",
+          "note": "对照组：将本地提取后的相关数据发送给边侧模型分析并生成报告。"
+        }
+      }
+    },
+    "exp2_static_whole_cloud": {
+      "photo_math": {
+        "image_understand": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudVision",
+          "tool": "vision_understand",
+          "model": "qwen-vl-max",
+          "note": "实验2：整任务静态全云端路由（与 cloud_only 等价语义）。"
+        },
+        "solve_and_answer": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "qwen-plus"
+        }
+      },
+      "longdoc_review": {
+        "parse_and_scan_local": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1",
+          "note": "实验2：整任务静态全云端 — 云端全文预处理 + 云端审阅（与 cloud_only 中「云预处理」路径一致）。"
+        },
+        "review_and_finalize": {
+          "target": "mcp",
+          "site": "cloud",
+          "server": "cloudReasoning",
+          "tool": "reasoning_chat",
+          "model": "MiniMax-M2.1"
+        }
+      }
+    }
+  }
+}

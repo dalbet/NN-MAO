@@ -1,0 +1,17 @@
+{
+  "task_id": "photo_math",
+  "task_group": "photo_math",
+  "task_text": "根据拍照题面完成图片理解并输出解题结果。",
+  "artifacts": {
+    "ocr_text": "",
+    "image_path": "/home/airan1/agent_tars_stage_workspace/111.jpg"
+  },
+  "stages": [
+    {
+      "id": "image_understand"
+    },
+    {
+      "id": "solve_and_answer"
+    }
+  ]
+}

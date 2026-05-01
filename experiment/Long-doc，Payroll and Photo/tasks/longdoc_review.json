@@ -1,0 +1,16 @@
+{
+  "task_id": "longdoc_review",
+  "task_group": "internal_doc",
+  "task_text": "审阅一份长文档，输出简明摘要、风险点和最终审阅意见。",
+  "artifacts": {
+    "doc_path": "/home/airan1/agent_tars_stage_workspace/internal_policy.txt"
+  },
+  "stages": [
+    {
+      "id": "parse_and_scan_local"
+    },
+    {
+      "id": "review_and_finalize"
+    }
+  ]
+}

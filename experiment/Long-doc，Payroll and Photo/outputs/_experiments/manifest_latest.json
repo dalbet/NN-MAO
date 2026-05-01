@@ -1,0 +1,48 @@
+{
+  "started_at": "2026-04-02T06:03:42.255427Z",
+  "workspace": "/home/airan1/agent_tars_stage_workspace",
+  "mock": true,
+  "runs": [
+    {
+      "task": "tasks/longdoc_review.json",
+      "task_id": "longdoc_review",
+      "route_profile": "default",
+      "summary_json": "outputs/longdoc_review/default/summary.json",
+      "total_duration_ms": 1.476,
+      "cloud_token_totals": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "cloud_cost_estimate": null
+    },
+    {
+      "task": "tasks/longdoc_review.json",
+      "task_id": "longdoc_review",
+      "route_profile": "cloud_only",
+      "summary_json": "outputs/longdoc_review/cloud_only/summary.json",
+      "total_duration_ms": 1.209,
+      "cloud_token_totals": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "cloud_cost_estimate": null
+    },
+    {
+      "task": "tasks/longdoc_review.json",
+      "task_id": "longdoc_review",
+      "route_profile": "ours",
+      "summary_json": "outputs/longdoc_review/ours/summary.json",
+      "total_duration_ms": 1.157,
+      "cloud_token_totals": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "cloud_cost_estimate": null
+    }
+  ],
+  "failures": [],
+  "finished_at": "2026-04-02T06:03:42.264028Z"
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "payroll_avg_salary",
+  "task_group": "strict_privacy",
+  "task_text": "根据本地工资表目录中的多个 CSV 文件，合并后计算各部门平均工资并生成管理报告，原始工资明细与最终报告不得离开本地环境。",
+  "artifacts": {
+    "csv_dir": "/home/airan1/agent_tars_stage_workspace/工资表",
+    "file_pattern": "*.csv",
+    "schema_hint": "目标字段包括 department 和 salary；先抽取目录与字段结构，再生成统计方案。"
+  },
+  "stages": [
+    {
+      "id": "inspect_schema_local"
+    },
+    {
+      "id": "codegen"
+    },
+    {
+      "id": "execute_and_report_local"
+    }
+  ]
+}

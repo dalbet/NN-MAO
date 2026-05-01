@@ -1,0 +1,29 @@
+{
+  "policies": {
+    "strict_privacy": {
+      "allow_cloud_stages": [
+        "codegen"
+      ],
+      "forbid_cloud_stages": [
+        "inspect_schema_local",
+        "execute_and_report_local"
+      ],
+      "min_group_size": 5
+    },
+    "internal_doc": {
+      "allow_cloud_stages": [
+        "review_and_finalize"
+      ],
+      "forbid_cloud_stages": [
+        "parse_and_scan_local"
+      ]
+    },
+    "photo_math": {
+      "allow_cloud_stages": [
+        "image_understand",
+        "solve_and_answer"
+      ],
+      "forbid_cloud_stages": []
+    }
+  }
+}
