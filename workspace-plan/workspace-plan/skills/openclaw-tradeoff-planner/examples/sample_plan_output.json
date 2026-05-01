@@ -1,0 +1,632 @@
+{
+  "planner_version": "2026-03-17",
+  "task": "OpenClaw receives a new privacy-sensitive multimodal task that needs image understanding and low-latency verification.",
+  "task_signals": {
+    "vision": 0.36,
+    "ocr": 0.05,
+    "audio_understanding": 0.05,
+    "reasoning": 0.75,
+    "planning": 0.55,
+    "tool_use": 0.31,
+    "coding": 0.05,
+    "multimodal_fusion": 0.26,
+    "long_context": 0.2,
+    "realtime": 0.45,
+    "privacy": 0.4,
+    "cost": 0.35,
+    "data_volume": 0.3,
+    "safety": 0.51
+  },
+  "task_notes": [
+    "task graph inferred from generic signals for an unseen task"
+  ],
+  "task_graph": {
+    "stages": [
+      {
+        "id": "ingest",
+        "kind": "ingest",
+        "requirements": {
+          "vision": 0.144,
+          "ocr": 0.0,
+          "audio_understanding": 0.020000000000000004,
+          "reasoning": 0.0,
+          "planning": 0.0,
+          "tool_use": 0.0,
+          "coding": 0.0,
+          "multimodal_fusion": 0.0,
+          "long_context": 0.0,
+          "realtime": 0.55,
+          "privacy": 0.4,
+          "cost": 0.25,
+          "data_volume": 0.3,
+          "safety": 0.2
+        },
+        "notes": [
+          "keep raw high-volume inputs close to their source when possible",
+          "raw multimodal input enters the system here"
+        ],
+        "data_size_hint": "large"
+      },
+      {
+        "id": "perception",
+        "kind": "perception",
+        "requirements": {
+          "vision": 0.55,
+          "ocr": 0.18,
+          "audio_understanding": 0.2,
+          "reasoning": 0.25,
+          "planning": 0.0,
+          "tool_use": 0.0,
+          "coding": 0.0,
+          "multimodal_fusion": 0.3,
+          "long_context": 0.0,
+          "realtime": 0.4,
+          "privacy": 0.4,
+          "cost": 0.35,
+          "data_volume": 0.6,
+          "safety": 0.3
+        },
+        "notes": [
+          "derive structured observations from raw input",
+          "convert raw input to structured observations"
+        ],
+        "data_size_hint": "medium"
+      },
+      {
+        "id": "reasoning",
+        "kind": "reasoning",
+        "requirements": {
+          "vision": 0.15,
+          "ocr": 0.0,
+          "audio_understanding": 0.0,
+          "reasoning": 0.78,
+          "planning": 0.45,
+          "tool_use": 0.2,
+          "coding": 0.1,
+          "multimodal_fusion": 0.2,
+          "long_context": 0.2,
+          "realtime": 0.3,
+          "privacy": 0.32000000000000006,
+          "cost": 0.35,
+          "data_volume": 0.2,
+          "safety": 0.357
+        },
+        "notes": [
+          "default core stage for unknown tasks",
+          "reasoning remains the minimum default stage for unknown tasks"
+        ],
+        "data_size_hint": "small"
+      },
+      {
+        "id": "planning",
+        "kind": "planning",
+        "requirements": {
+          "vision": 0.0,
+          "ocr": 0.0,
+          "audio_understanding": 0.0,
+          "reasoning": 0.44999999999999996,
+          "planning": 0.65,
+          "tool_use": 0.217,
+          "coding": 0.2,
+          "multimodal_fusion": 0.0,
+          "long_context": 0.2,
+          "realtime": 0.25,
+          "privacy": 0.3,
+          "cost": 0.35,
+          "data_volume": 0.15,
+          "safety": 0.40800000000000003
+        },
+        "notes": [
+          "convert analysis into an execution policy or action sequence",
+          "turn reasoning into a control or decision policy"
+        ],
+        "data_size_hint": "small"
+      },
+      {
+        "id": "execution_guard",
+        "kind": "execution_guard",
+        "requirements": {
+          "vision": 0.15,
+          "ocr": 0.0,
+          "audio_understanding": 0.0,
+          "reasoning": 0.35,
+          "planning": 0.35,
+          "tool_use": 0.45,
+          "coding": 0.0,
+          "multimodal_fusion": 0.0,
+          "long_context": 0.0,
+          "realtime": 0.7,
+          "privacy": 0.4,
+          "cost": 0.2,
+          "data_volume": 0.2,
+          "safety": 0.7
+        },
+        "notes": [
+          "keep closed-loop or safety-critical supervision near the actuator or local controller",
+          "keep fast or safety-sensitive guardrails close to execution"
+        ],
+        "data_size_hint": "small"
+      },
+      {
+        "id": "verification",
+        "kind": "verification",
+        "requirements": {
+          "vision": 0.126,
+          "ocr": 0.1,
+          "audio_understanding": 0.0,
+          "reasoning": 0.3375,
+          "planning": 0.1,
+          "tool_use": 0.0,
+          "coding": 0.0,
+          "multimodal_fusion": 0.2,
+          "long_context": 0.1,
+          "realtime": 0.3,
+          "privacy": 0.4,
+          "cost": 0.25,
+          "data_volume": 0.2,
+          "safety": 0.40800000000000003
+        },
+        "notes": [
+          "close the loop and detect failure before escalation",
+          "verification closes the loop even when the scenario is unfamiliar"
+        ],
+        "data_size_hint": "small"
+      }
+    ]
+  },
+  "discovery": {
+    "schema_version": "2026-03-17",
+    "sites": [
+      {
+        "site": "cloud",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "source": "fallback",
+        "http_probe_ms": 180.0,
+        "base_ping_ms": 180.0,
+        "models": [
+          {
+            "id": "qwen-plus",
+            "canonical_id": "qwen-plus"
+          },
+          {
+            "id": "qwen3-vl-plus",
+            "canonical_id": "qwen3-vl-plus"
+          },
+          {
+            "id": "qwen3.5-flash",
+            "canonical_id": "qwen3.5-flash"
+          },
+          {
+            "id": "qwen3.5-plus",
+            "canonical_id": "qwen3.5-plus"
+          }
+        ]
+      },
+      {
+        "site": "edge",
+        "base_url": "http://192.168.31.20:8000/v1",
+        "source": "fallback",
+        "http_probe_ms": 45.0,
+        "base_ping_ms": 45.0,
+        "models": [
+          {
+            "id": "qwen3-omni-flash",
+            "canonical_id": "qwen3-omni-flash"
+          },
+          {
+            "id": "qwen3-vl-plus",
+            "canonical_id": "qwen3-vl-plus"
+          },
+          {
+            "id": "qwen3.5-flash",
+            "canonical_id": "qwen3.5-flash"
+          }
+        ]
+      },
+      {
+        "site": "device",
+        "base_url": "http://192.168.31.10:8000/v1",
+        "source": "fallback",
+        "http_probe_ms": 18.0,
+        "base_ping_ms": 18.0,
+        "models": [
+          {
+            "id": "qwen-flash",
+            "canonical_id": "qwen-flash"
+          },
+          {
+            "id": "qwen3.5-flash",
+            "canonical_id": "qwen3.5-flash"
+          }
+        ]
+      }
+    ]
+  },
+  "best_plan": {
+    "score": 5.035636,
+    "assignments": [
+      {
+        "stage": "ingest",
+        "kind": "ingest",
+        "site": "device",
+        "model_id": "qwen3.5-flash",
+        "canonical_id": "qwen3.5-flash",
+        "components": {
+          "fit": 0.713585,
+          "latency": 0.891555,
+          "risk": 0.814113,
+          "privacy": 0.952,
+          "cost": 0.99325
+        },
+        "transition_penalty": 0.0,
+        "latency_ms": 492.93,
+        "success_rate": 0.85,
+        "telemetry_source": "synthetic:text_probe",
+        "discovery_source": "fallback"
+      },
+      {
+        "stage": "perception",
+        "kind": "perception",
+        "site": "device",
+        "model_id": "qwen3.5-flash",
+        "canonical_id": "qwen3.5-flash",
+        "components": {
+          "fit": 0.653032,
+          "latency": 0.921131,
+          "risk": 0.780864,
+          "privacy": 0.952,
+          "cost": 0.99055
+        },
+        "transition_penalty": 0.0,
+        "latency_ms": 492.93,
+        "success_rate": 0.85,
+        "telemetry_source": "synthetic:text_probe",
+        "discovery_source": "fallback"
+      },
+      {
+        "stage": "reasoning",
+        "kind": "reasoning",
+        "site": "device",
+        "model_id": "qwen3.5-flash",
+        "canonical_id": "qwen3.5-flash",
+        "components": {
+          "fit": 0.728193,
+          "latency": 0.940848,
+          "risk": 0.811267,
+          "privacy": 0.9616,
+          "cost": 0.99055
+        },
+        "transition_penalty": 0.0,
+        "latency_ms": 492.93,
+        "success_rate": 0.85,
+        "telemetry_source": "synthetic:text_probe",
+        "discovery_source": "fallback"
+      },
+      {
+        "stage": "planning",
+        "kind": "planning",
+        "site": "device",
+        "model_id": "qwen3.5-flash",
+        "canonical_id": "qwen3.5-flash",
+        "components": {
+          "fit": 0.710757,
+          "latency": 0.950707,
+          "risk": 0.800361,
+          "privacy": 0.964,
+          "cost": 0.99055
+        },
+        "transition_penalty": 0.0,
+        "latency_ms": 492.93,
+        "success_rate": 0.85,
+        "telemetry_source": "synthetic:text_probe",
+        "discovery_source": "fallback"
+      },
+      {
+        "stage": "execution_guard",
+        "kind": "execution_guard",
+        "site": "device",
+        "model_id": "qwen3.5-flash",
+        "canonical_id": "qwen3.5-flash",
+        "components": {
+          "fit": 0.70975,
+          "latency": 0.86198,
+          "risk": 0.782388,
+          "privacy": 0.952,
+          "cost": 0.9946
+        },
+        "transition_penalty": 0.0,
+        "latency_ms": 492.93,
+        "success_rate": 0.85,
+        "telemetry_source": "synthetic:text_probe",
+        "discovery_source": "fallback"
+      },
+      {
+        "stage": "verification",
+        "kind": "verification",
+        "site": "device",
+        "model_id": "qwen3.5-flash",
+        "canonical_id": "qwen3.5-flash",
+        "components": {
+          "fit": 0.740404,
+          "latency": 0.940848,
+          "risk": 0.813702,
+          "privacy": 0.952,
+          "cost": 0.99325
+        },
+        "transition_penalty": 0.0,
+        "latency_ms": 492.93,
+        "success_rate": 0.85,
+        "telemetry_source": "synthetic:text_probe",
+        "discovery_source": "fallback"
+      }
+    ],
+    "components": {
+      "fit": 0.709287,
+      "latency": 0.917845,
+      "risk": 0.800449,
+      "privacy": 0.9556,
+      "cost": 0.992125
+    },
+    "transitions": 0,
+    "confidence": "low"
+  },
+  "alternatives": [
+    {
+      "score": 4.985895,
+      "assignments": [
+        {
+          "stage": "ingest",
+          "kind": "ingest",
+          "site": "device",
+          "model_id": "qwen-flash",
+          "canonical_id": "qwen-flash",
+          "components": {
+            "fit": 0.639356,
+            "latency": 0.901117,
+            "risk": 0.77671,
+            "privacy": 0.952,
+            "cost": 0.9945
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 449.47,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "perception",
+          "kind": "perception",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.653032,
+            "latency": 0.921131,
+            "risk": 0.780864,
+            "privacy": 0.952,
+            "cost": 0.99055
+          },
+          "transition_penalty": 0.02,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "reasoning",
+          "kind": "reasoning",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.728193,
+            "latency": 0.940848,
+            "risk": 0.811267,
+            "privacy": 0.9616,
+            "cost": 0.99055
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "planning",
+          "kind": "planning",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.710757,
+            "latency": 0.950707,
+            "risk": 0.800361,
+            "privacy": 0.964,
+            "cost": 0.99055
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "execution_guard",
+          "kind": "execution_guard",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.70975,
+            "latency": 0.86198,
+            "risk": 0.782388,
+            "privacy": 0.952,
+            "cost": 0.9946
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "verification",
+          "kind": "verification",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.740404,
+            "latency": 0.940848,
+            "risk": 0.813702,
+            "privacy": 0.952,
+            "cost": 0.99325
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        }
+      ],
+      "components": {
+        "fit": 0.696915,
+        "latency": 0.919438,
+        "risk": 0.794215,
+        "privacy": 0.9556,
+        "cost": 0.992333
+      },
+      "transitions": 1,
+      "confidence": "low"
+    },
+    {
+      "score": 4.950636,
+      "assignments": [
+        {
+          "stage": "ingest",
+          "kind": "ingest",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.713585,
+            "latency": 0.891555,
+            "risk": 0.814113,
+            "privacy": 0.952,
+            "cost": 0.99325
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "perception",
+          "kind": "perception",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.653032,
+            "latency": 0.921131,
+            "risk": 0.780864,
+            "privacy": 0.952,
+            "cost": 0.99055
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "reasoning",
+          "kind": "reasoning",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.728193,
+            "latency": 0.940848,
+            "risk": 0.811267,
+            "privacy": 0.9616,
+            "cost": 0.99055
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "planning",
+          "kind": "planning",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.710757,
+            "latency": 0.950707,
+            "risk": 0.800361,
+            "privacy": 0.964,
+            "cost": 0.99055
+          },
+          "transition_penalty": 0.0,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "execution_guard",
+          "kind": "execution_guard",
+          "site": "device",
+          "model_id": "qwen-flash",
+          "canonical_id": "qwen-flash",
+          "components": {
+            "fit": 0.60225,
+            "latency": 0.874148,
+            "risk": 0.720012,
+            "privacy": 0.952,
+            "cost": 0.9956
+          },
+          "transition_penalty": 0.02,
+          "latency_ms": 449.47,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        },
+        {
+          "stage": "verification",
+          "kind": "verification",
+          "site": "device",
+          "model_id": "qwen3.5-flash",
+          "canonical_id": "qwen3.5-flash",
+          "components": {
+            "fit": 0.740404,
+            "latency": 0.940848,
+            "risk": 0.813702,
+            "privacy": 0.952,
+            "cost": 0.99325
+          },
+          "transition_penalty": 0.02,
+          "latency_ms": 492.93,
+          "success_rate": 0.85,
+          "telemetry_source": "synthetic:text_probe",
+          "discovery_source": "fallback"
+        }
+      ],
+      "components": {
+        "fit": 0.69137,
+        "latency": 0.919873,
+        "risk": 0.790053,
+        "privacy": 0.9556,
+        "cost": 0.992292
+      },
+      "transitions": 2,
+      "confidence": "low"
+    }
+  ],
+  "explanation_text": "Recommended stage placement:\n- ingest: device / qwen3.5-flash (fit=0.71, latency=0.89, privacy=0.95)\n- perception: device / qwen3.5-flash (fit=0.65, latency=0.92, privacy=0.95)\n- reasoning: device / qwen3.5-flash (fit=0.73, latency=0.94, privacy=0.96)\n- planning: device / qwen3.5-flash (fit=0.71, latency=0.95, privacy=0.96)\n- execution_guard: device / qwen3.5-flash (fit=0.71, latency=0.86, privacy=0.95)\n- verification: device / qwen3.5-flash (fit=0.74, latency=0.94, privacy=0.95)\n\nOverall confidence: low. Total transitions: 0.\nTask graph notes: task graph inferred from generic signals for an unseen task\nTop alternatives:\n- score=4.986; ingest->device:qwen-flash, perception->device:qwen3.5-flash, reasoning->device:qwen3.5-flash\n- score=4.951; ingest->device:qwen3.5-flash, perception->device:qwen3.5-flash, reasoning->device:qwen3.5-flash\nConfidence improves most by adding real vision or audio probes and by feeding back actual task outcomes."
+}

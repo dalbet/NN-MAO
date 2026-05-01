@@ -1,0 +1,30 @@
+{
+  "schema_version": "2026-03-17",
+  "weights": {
+    "fit": 0.34,
+    "latency": 0.22,
+    "risk": 0.18,
+    "privacy": 0.16,
+    "cost": 0.1
+  },
+  "normalization": {
+    "latency_ms": 2500.0,
+    "ttft_ms": 1200.0,
+    "output_tps": 60.0,
+    "price_per_mtok": 10.0
+  },
+  "transition": {
+    "cross_site_base": 0.08,
+    "same_site_model_switch": 0.02,
+    "data_volume_scale": 0.1,
+    "privacy_scale": 0.1
+  },
+  "search": {
+    "beam_width": 24,
+    "alternatives": 3
+  },
+  "telemetry_blending": {
+    "realtime_mix": 0.4,
+    "throughput_mix": 0.2
+  }
+}

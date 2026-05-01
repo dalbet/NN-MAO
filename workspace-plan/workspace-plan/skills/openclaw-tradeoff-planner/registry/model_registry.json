@@ -1,0 +1,663 @@
+{
+  "schema_version": "2026-03-17",
+  "capability_keys": [
+    "vision",
+    "ocr",
+    "audio_understanding",
+    "reasoning",
+    "planning",
+    "tool_use",
+    "coding",
+    "multimodal_fusion",
+    "long_context",
+    "realtime",
+    "cost_efficiency",
+    "privacy_preserving",
+    "safety_alignment"
+  ],
+  "aliases": {
+    "qwen3.5-plus-2026-02-15": "qwen3.5-plus",
+    "qwen3.5-flash-2026-02-23": "qwen3.5-flash",
+    "qwen3-max-2025-09-23": "qwen3-max",
+    "qwen3-max-2026-01-23": "qwen3-max",
+    "qwen-plus-latest": "qwen-plus",
+    "qwen-flash-latest": "qwen-flash",
+    "qwen3-vl-plus-2025-12-19": "qwen3-vl-plus",
+    "qwen3-vl-flash-2026-01-22": "qwen3-vl-flash",
+    "qwen-vl-max-latest": "qwen-vl-max",
+    "qwen-vl-plus-latest": "qwen-vl-plus",
+    "qwen-vl-ocr-latest": "qwen-vl-ocr",
+    "qwen3-omni-flash-2025-12-01": "qwen3-omni-flash",
+    "qwen3-omni-flash-realtime-2025-12-01": "qwen3-omni-flash-realtime",
+    "qwen-audio-turbo-latest": "qwen-audio-turbo",
+    "qwq-plus-latest": "qwq-plus",
+    "qwen-long-latest": "qwen-long"
+  },
+  "models": {
+    "qwen3-max": {
+      "official": {
+        "family": "qwen_text",
+        "modalities_in": [
+          "text"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": true,
+        "supports_builtin_tools": true,
+        "context_window": 262144,
+        "max_input": 258048,
+        "max_output": 32768,
+        "price_floor_cny_per_mtok": {
+          "input": 2.5,
+          "output": 10.0
+        },
+        "notes": "flagship model for complex tasks"
+      },
+      "capability_prior": {
+        "vision": 0.0,
+        "ocr": 0.0,
+        "audio_understanding": 0.0,
+        "reasoning": 0.98,
+        "planning": 0.96,
+        "tool_use": 0.88,
+        "coding": 0.8,
+        "multimodal_fusion": 0.0,
+        "long_context": 0.72,
+        "realtime": 0.15,
+        "cost_efficiency": 0.2,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.86
+      }
+    },
+    "qwen3.5-plus": {
+      "official": {
+        "family": "qwen_general_multimodal",
+        "modalities_in": [
+          "text",
+          "image",
+          "video"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": true,
+        "context_window": 1000000,
+        "max_input": 983616,
+        "max_output": 65536,
+        "price_floor_cny_per_mtok": {
+          "input": 0.8,
+          "output": 4.8
+        },
+        "notes": "balanced flagship with strong multimodal ability"
+      },
+      "capability_prior": {
+        "vision": 0.86,
+        "ocr": 0.72,
+        "audio_understanding": 0.0,
+        "reasoning": 0.92,
+        "planning": 0.9,
+        "tool_use": 0.82,
+        "coding": 0.76,
+        "multimodal_fusion": 0.88,
+        "long_context": 0.95,
+        "realtime": 0.3,
+        "cost_efficiency": 0.68,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.84
+      }
+    },
+    "qwen3.5-flash": {
+      "official": {
+        "family": "qwen_fast_multimodal",
+        "modalities_in": [
+          "text",
+          "image",
+          "video"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": true,
+        "context_window": 1000000,
+        "max_input": 983616,
+        "max_output": 65536,
+        "price_floor_cny_per_mtok": {
+          "input": 0.2,
+          "output": 2.0
+        },
+        "notes": "fast and low-cost multimodal path"
+      },
+      "capability_prior": {
+        "vision": 0.75,
+        "ocr": 0.64,
+        "audio_understanding": 0.0,
+        "reasoning": 0.72,
+        "planning": 0.68,
+        "tool_use": 0.6,
+        "coding": 0.56,
+        "multimodal_fusion": 0.76,
+        "long_context": 0.95,
+        "realtime": 0.58,
+        "cost_efficiency": 0.96,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.76
+      }
+    },
+    "qwen-plus": {
+      "official": {
+        "family": "qwen_plus",
+        "modalities_in": [
+          "text",
+          "image"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": true,
+        "context_window": 995904,
+        "max_input": 995904,
+        "max_output": 32768,
+        "price_floor_cny_per_mtok": {
+          "input_non_thinking": 0.8,
+          "output_non_thinking": 2.0,
+          "input_thinking": 8.0,
+          "output_thinking": 8.0
+        },
+        "notes": "balanced mid-tier general model"
+      },
+      "capability_prior": {
+        "vision": 0.7,
+        "ocr": 0.55,
+        "audio_understanding": 0.0,
+        "reasoning": 0.84,
+        "planning": 0.82,
+        "tool_use": 0.72,
+        "coding": 0.68,
+        "multimodal_fusion": 0.7,
+        "long_context": 0.92,
+        "realtime": 0.36,
+        "cost_efficiency": 0.7,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.8
+      }
+    },
+    "qwen-flash": {
+      "official": {
+        "family": "qwen_flash",
+        "modalities_in": [
+          "text"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": true,
+        "context_window": 995904,
+        "max_input": 995904,
+        "max_output": 32768,
+        "price_floor_cny_per_mtok": {
+          "input": 0.15,
+          "output": 1.5
+        },
+        "notes": "simple fast path"
+      },
+      "capability_prior": {
+        "vision": 0.0,
+        "ocr": 0.0,
+        "audio_understanding": 0.0,
+        "reasoning": 0.58,
+        "planning": 0.52,
+        "tool_use": 0.45,
+        "coding": 0.42,
+        "multimodal_fusion": 0.0,
+        "long_context": 0.9,
+        "realtime": 0.68,
+        "cost_efficiency": 0.98,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.68
+      }
+    },
+    "qwen3-vl-plus": {
+      "official": {
+        "family": "qwen_vl",
+        "modalities_in": [
+          "text",
+          "image",
+          "video"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": true,
+        "context_window": 262144,
+        "max_input": 258048,
+        "max_output": 32768,
+        "price_floor_cny_per_mtok": {
+          "input": 1.0,
+          "output": 10.0
+        },
+        "notes": "strong visual reasoning"
+      },
+      "capability_prior": {
+        "vision": 0.94,
+        "ocr": 0.84,
+        "audio_understanding": 0.0,
+        "reasoning": 0.84,
+        "planning": 0.76,
+        "tool_use": 0.54,
+        "coding": 0.36,
+        "multimodal_fusion": 0.9,
+        "long_context": 0.55,
+        "realtime": 0.24,
+        "cost_efficiency": 0.44,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.82
+      }
+    },
+    "qwen3-vl-flash": {
+      "official": {
+        "family": "qwen_vl_fast",
+        "modalities_in": [
+          "text",
+          "image",
+          "video"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": true,
+        "context_window": 258048,
+        "max_input": 258048,
+        "max_output": 32768,
+        "price_floor_cny_per_mtok": {
+          "input": 0.15,
+          "output": 1.5
+        },
+        "notes": "fast visual path"
+      },
+      "capability_prior": {
+        "vision": 0.88,
+        "ocr": 0.78,
+        "audio_understanding": 0.0,
+        "reasoning": 0.7,
+        "planning": 0.62,
+        "tool_use": 0.44,
+        "coding": 0.3,
+        "multimodal_fusion": 0.84,
+        "long_context": 0.52,
+        "realtime": 0.46,
+        "cost_efficiency": 0.88,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.74
+      }
+    },
+    "qwen-vl-max": {
+      "official": {
+        "family": "qwen_vl_max",
+        "modalities_in": [
+          "text",
+          "image",
+          "video"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": false,
+        "supports_non_thinking": true,
+        "context_window": 131072,
+        "max_input": 129024,
+        "max_output": 8192,
+        "price_floor_cny_per_mtok": {
+          "input": 1.6,
+          "output": 4.0
+        },
+        "notes": "best-performance vision specialist"
+      },
+      "capability_prior": {
+        "vision": 0.97,
+        "ocr": 0.82,
+        "audio_understanding": 0.0,
+        "reasoning": 0.82,
+        "planning": 0.7,
+        "tool_use": 0.38,
+        "coding": 0.2,
+        "multimodal_fusion": 0.86,
+        "long_context": 0.42,
+        "realtime": 0.2,
+        "cost_efficiency": 0.36,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.8
+      }
+    },
+    "qwen-vl-plus": {
+      "official": {
+        "family": "qwen_vl_plus",
+        "modalities_in": [
+          "text",
+          "image",
+          "video"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": false,
+        "supports_non_thinking": true,
+        "context_window": 131072,
+        "max_input": 129024,
+        "max_output": 8192,
+        "price_floor_cny_per_mtok": {
+          "input": 0.8,
+          "output": 2.0
+        },
+        "notes": "balanced vision specialist"
+      },
+      "capability_prior": {
+        "vision": 0.9,
+        "ocr": 0.78,
+        "audio_understanding": 0.0,
+        "reasoning": 0.72,
+        "planning": 0.6,
+        "tool_use": 0.34,
+        "coding": 0.18,
+        "multimodal_fusion": 0.8,
+        "long_context": 0.4,
+        "realtime": 0.28,
+        "cost_efficiency": 0.66,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.74
+      }
+    },
+    "qwen-vl-ocr": {
+      "official": {
+        "family": "qwen_ocr",
+        "modalities_in": [
+          "image"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": false,
+        "supports_non_thinking": true,
+        "context_window": 38192,
+        "max_input": 30000,
+        "max_output": 8192,
+        "price_floor_cny_per_mtok": {
+          "input": 0.3,
+          "output": 0.5
+        },
+        "notes": "ocr specialist"
+      },
+      "capability_prior": {
+        "vision": 0.78,
+        "ocr": 0.99,
+        "audio_understanding": 0.0,
+        "reasoning": 0.28,
+        "planning": 0.1,
+        "tool_use": 0.1,
+        "coding": 0.0,
+        "multimodal_fusion": 0.2,
+        "long_context": 0.12,
+        "realtime": 0.4,
+        "cost_efficiency": 0.92,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.66
+      }
+    },
+    "qwen3-omni-flash": {
+      "official": {
+        "family": "qwen_omni",
+        "modalities_in": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "modalities_out": [
+          "text",
+          "audio"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": true,
+        "context_window": 65536,
+        "max_input": 16384,
+        "max_output": 16384,
+        "price_floor_cny_per_mtok": {
+          "input_text": 1.8,
+          "input_audio": 15.8,
+          "input_image_video": 3.3,
+          "output_text": 6.9
+        },
+        "notes": "general full multimodal"
+      },
+      "capability_prior": {
+        "vision": 0.82,
+        "ocr": 0.6,
+        "audio_understanding": 0.9,
+        "reasoning": 0.76,
+        "planning": 0.7,
+        "tool_use": 0.4,
+        "coding": 0.2,
+        "multimodal_fusion": 0.95,
+        "long_context": 0.22,
+        "realtime": 0.58,
+        "cost_efficiency": 0.48,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.76
+      }
+    },
+    "qwen3-omni-flash-realtime": {
+      "official": {
+        "family": "qwen_omni_realtime",
+        "modalities_in": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "modalities_out": [
+          "text",
+          "audio"
+        ],
+        "supports_realtime_streaming": true,
+        "supports_vad": true,
+        "context_window": 65536,
+        "max_input": 49152,
+        "max_output": 16384,
+        "price_floor_cny_per_mtok": {
+          "input_text": 2.2,
+          "input_audio": 18.9,
+          "input_image": 3.9,
+          "output_text": 8.3
+        },
+        "notes": "low-latency interactive multimodal"
+      },
+      "capability_prior": {
+        "vision": 0.74,
+        "ocr": 0.44,
+        "audio_understanding": 0.94,
+        "reasoning": 0.62,
+        "planning": 0.54,
+        "tool_use": 0.28,
+        "coding": 0.1,
+        "multimodal_fusion": 0.94,
+        "long_context": 0.2,
+        "realtime": 0.98,
+        "cost_efficiency": 0.4,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.72
+      }
+    },
+    "qwen-audio-turbo": {
+      "official": {
+        "family": "qwen_audio",
+        "modalities_in": [
+          "text",
+          "audio"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": false,
+        "supports_non_thinking": true,
+        "context_window": 8000,
+        "max_input": 6000,
+        "max_output": 1500,
+        "notes": "audio understanding model"
+      },
+      "capability_prior": {
+        "vision": 0.0,
+        "ocr": 0.0,
+        "audio_understanding": 0.88,
+        "reasoning": 0.24,
+        "planning": 0.16,
+        "tool_use": 0.08,
+        "coding": 0.0,
+        "multimodal_fusion": 0.22,
+        "long_context": 0.1,
+        "realtime": 0.34,
+        "cost_efficiency": 0.5,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.64
+      }
+    },
+    "qwq-plus": {
+      "official": {
+        "family": "qwen_reasoning",
+        "modalities_in": [
+          "text"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": true,
+        "supports_non_thinking": false,
+        "context_window": 131072,
+        "max_input": 98304,
+        "max_output": 8192,
+        "price_floor_cny_per_mtok": {
+          "input": 1.6,
+          "output": 4.0
+        },
+        "notes": "reasoning specialist"
+      },
+      "capability_prior": {
+        "vision": 0.0,
+        "ocr": 0.0,
+        "audio_understanding": 0.0,
+        "reasoning": 0.97,
+        "planning": 0.88,
+        "tool_use": 0.42,
+        "coding": 0.88,
+        "multimodal_fusion": 0.0,
+        "long_context": 0.44,
+        "realtime": 0.12,
+        "cost_efficiency": 0.56,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.84
+      }
+    },
+    "qwen-long": {
+      "official": {
+        "family": "qwen_long_context",
+        "modalities_in": [
+          "text"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": false,
+        "supports_non_thinking": true,
+        "context_window": 10000000,
+        "max_input": 10000000,
+        "max_output": 32768,
+        "price_floor_cny_per_mtok": {
+          "input": 0.5,
+          "output": 2.0
+        },
+        "notes": "long document specialist"
+      },
+      "capability_prior": {
+        "vision": 0.0,
+        "ocr": 0.0,
+        "audio_understanding": 0.0,
+        "reasoning": 0.6,
+        "planning": 0.42,
+        "tool_use": 0.2,
+        "coding": 0.22,
+        "multimodal_fusion": 0.0,
+        "long_context": 1.0,
+        "realtime": 0.08,
+        "cost_efficiency": 0.86,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.68
+      }
+    },
+    "qwen3-coder-plus": {
+      "official": {
+        "family": "qwen_coder",
+        "modalities_in": [
+          "text"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": false,
+        "supports_non_thinking": true,
+        "context_window": 1000000,
+        "max_input": 997952,
+        "max_output": 65536,
+        "notes": "coding agent specialist"
+      },
+      "capability_prior": {
+        "vision": 0.0,
+        "ocr": 0.0,
+        "audio_understanding": 0.0,
+        "reasoning": 0.86,
+        "planning": 0.82,
+        "tool_use": 0.95,
+        "coding": 0.98,
+        "multimodal_fusion": 0.0,
+        "long_context": 0.92,
+        "realtime": 0.16,
+        "cost_efficiency": 0.26,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.82
+      }
+    },
+    "qwen3-coder-flash": {
+      "official": {
+        "family": "qwen_coder_fast",
+        "modalities_in": [
+          "text"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "supports_thinking": false,
+        "supports_non_thinking": true,
+        "notes": "fast coding path"
+      },
+      "capability_prior": {
+        "vision": 0.0,
+        "ocr": 0.0,
+        "audio_understanding": 0.0,
+        "reasoning": 0.68,
+        "planning": 0.62,
+        "tool_use": 0.86,
+        "coding": 0.9,
+        "multimodal_fusion": 0.0,
+        "long_context": 0.84,
+        "realtime": 0.28,
+        "cost_efficiency": 0.56,
+        "privacy_preserving": 0.18,
+        "safety_alignment": 0.76
+      }
+    }
+  }
+}

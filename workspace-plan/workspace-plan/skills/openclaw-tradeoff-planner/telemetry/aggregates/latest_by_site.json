@@ -1,0 +1,23 @@
+{
+  "cloud": {
+    "samples": 4,
+    "last_seen": "2026-03-20T10:16:21Z",
+    "models_api_reachable": true,
+    "last_http_probe_ms": 810.87,
+    "last_discovery_source": "live:/models"
+  },
+  "edge": {
+    "samples": 2,
+    "last_seen": "2026-03-20T10:16:23Z",
+    "models_api_reachable": true,
+    "last_http_probe_ms": 93.98,
+    "last_discovery_source": "live:/models"
+  },
+  "device": {
+    "samples": 2,
+    "last_seen": "2026-03-20T10:16:28Z",
+    "models_api_reachable": true,
+    "last_http_probe_ms": 96.68,
+    "last_discovery_source": "live:/models"
+  }
+}

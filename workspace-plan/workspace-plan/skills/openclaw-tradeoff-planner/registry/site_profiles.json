@@ -1,0 +1,103 @@
+{
+  "schema_version": "2026-03-18",
+  "site_defaults": {
+    "cloud": {
+      "privacy_risk": 0.95,
+      "billing_penalty": 0.9,
+      "ownership_penalty": 0.25,
+      "capability_bias": {
+        "reasoning": 0.03,
+        "planning": 0.03,
+        "realtime": -0.08
+      }
+    },
+    "edge": {
+      "privacy_risk": 0.05,
+      "billing_penalty": 0.0,
+      "ownership_penalty": 0.0,
+      "capability_bias": {
+        "realtime": 0.08,
+        "privacy_preserving": 0.12
+      }
+    },
+    "device": {
+      "privacy_risk": 0.02,
+      "billing_penalty": 0.0,
+      "ownership_penalty": 0.0,
+      "capability_bias": {
+        "realtime": 0.15,
+        "privacy_preserving": 0.22,
+        "tool_use": 0.08
+      }
+    }
+  },
+  "sites": [
+    {
+      "site": "cloud",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "models_path": "/models",
+      "chat_path": "/chat/completions",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "headers": {},
+      "timeout_sec": 12,
+      "base_ping_ms": 180,
+      "region": "remote-cloud",
+      "fallback_models": [],
+      "allow_fallback_on_error": false,
+      "text_probe": {
+        "enabled": true,
+        "prompt": "请用中文介绍你自己，限制在三到五句话，每句话简短清晰。",
+        "max_tokens": 64,
+        "timeout_sec": 30,
+        "synthetic_probe_on_error": false,
+        "synthetic_base_ms": 1600
+      }
+    },
+    {
+      "site": "edge",
+      "base_url": "http://192.168.31.10:8000/v1",
+      "models_path": "/models",
+      "chat_path": "/chat/completions",
+      "headers": {},
+      "timeout_sec": 8,
+      "base_ping_ms": 45,
+      "region": "edge-lan",
+      "fallback_models": [],
+      "allow_fallback_on_error": false,
+      "text_probe": {
+        "enabled": true,
+        "prompt": "请用中文介绍你自己，限制在三到五句话，每句话简短清晰。",
+        "max_tokens": 64,
+        "timeout_sec": 20,
+        "synthetic_probe_on_error": false,
+        "synthetic_base_ms": 700
+      },
+      "privacy_risk": 0.05,
+      "billing_penalty": 0.0,
+      "ownership_penalty": 0.0
+    },
+    {
+      "site": "device",
+      "base_url": "http://192.168.31.40:8000/v1",
+      "models_path": "/models",
+      "chat_path": "/chat/completions",
+      "headers": {},
+      "timeout_sec": 6,
+      "base_ping_ms": 0,
+      "region": "on-device",
+      "fallback_models": [],
+      "allow_fallback_on_error": false,
+      "text_probe": {
+        "enabled": true,
+        "prompt": "请用中文介绍你自己，限制在三到五句话，每句话简短清晰。",
+        "max_tokens": 64,
+        "timeout_sec": 20,
+        "synthetic_probe_on_error": false,
+        "synthetic_base_ms": 520
+      },
+      "privacy_risk": 0.02,
+      "billing_penalty": 0.0,
+      "ownership_penalty": 0.0
+    }
+  ]
+}

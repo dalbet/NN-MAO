@@ -1,0 +1,80 @@
+{
+  "task": "将会议录音转写为文本，检索历史议题与相关文档，然后生成会议纪要和行动项，并在输出前做一致性校验。",
+  "task_graph_proposal": {
+    "stages": [
+      {
+        "id": "perception",
+        "kind": "perception",
+        "display_name": "会议语音转写与发言抽取",
+        "parents": [],
+        "requirements": {
+          "audio_understanding": 0.88,
+          "privacy": 0.8,
+          "realtime": 0.55,
+          "data_volume": 0.62
+        },
+        "notes": [
+          "把原始音频转成带时间线的结构化转写"
+        ]
+      },
+      {
+        "id": "retrieval",
+        "kind": "retrieval",
+        "display_name": "历史议题与文档检索",
+        "parents": ["perception"],
+        "requirements": {
+          "long_context": 0.72,
+          "reasoning": 0.36,
+          "privacy": 0.7,
+          "cost": 0.46
+        },
+        "notes": [
+          "从历史纪要和知识库中补充上下文"
+        ]
+      },
+      {
+        "id": "reasoning",
+        "kind": "reasoning",
+        "display_name": "关键信息理解与归纳",
+        "parents": ["perception", "retrieval"],
+        "requirements": {
+          "reasoning": 0.82,
+          "long_context": 0.66,
+          "privacy": 0.66,
+          "safety": 0.52
+        },
+        "notes": [
+          "综合新转写与历史上下文形成统一理解"
+        ]
+      },
+      {
+        "id": "generation",
+        "kind": "generation",
+        "display_name": "纪要与行动项组织",
+        "parents": ["reasoning"],
+        "requirements": {
+          "reasoning": 0.42,
+          "long_context": 0.58,
+          "cost": 0.62
+        },
+        "notes": [
+          "产出用户可读的纪要、决议和行动项"
+        ]
+      },
+      {
+        "id": "verification",
+        "kind": "verification",
+        "display_name": "一致性校验",
+        "parents": ["generation", "retrieval"],
+        "requirements": {
+          "reasoning": 0.32,
+          "privacy": 0.72,
+          "safety": 0.76
+        },
+        "notes": [
+          "检查输出是否与历史上下文和最新转写一致"
+        ]
+      }
+    ]
+  }
+}

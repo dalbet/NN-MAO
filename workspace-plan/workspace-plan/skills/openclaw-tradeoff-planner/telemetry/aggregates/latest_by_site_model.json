@@ -1,0 +1,72 @@
+{
+  "cloud::qwen-long": {
+    "samples": 1,
+    "p50_e2e_ms": 2087.6,
+    "p95_e2e_ms": 2087.6,
+    "p50_ttft_ms": 1025.55,
+    "p95_ttft_ms": 1025.55,
+    "p50_output_tps": 60.26,
+    "last_source": "live:text_probe",
+    "last_seen": "2026-03-20T10:15:57Z",
+    "last_http_probe_ms": 0.0,
+    "models_api_reachable": false,
+    "last_discovery_source": "",
+    "last_ttft_source": "stream_first_token"
+  },
+  "cloud::qwen-1.8b-longcontext-chat": {
+    "samples": 1,
+    "p50_e2e_ms": 0.0,
+    "p95_e2e_ms": 0.0,
+    "p50_ttft_ms": 0.0,
+    "p95_ttft_ms": 0.0,
+    "p50_output_tps": 0.0,
+    "last_source": "live:text_probe",
+    "last_seen": "2026-03-20T10:15:57Z",
+    "last_http_probe_ms": 0.0,
+    "models_api_reachable": false,
+    "last_discovery_source": "",
+    "last_ttft_source": "unavailable"
+  },
+  "cloud::qwq-plus": {
+    "samples": 1,
+    "p50_e2e_ms": 0.0,
+    "p95_e2e_ms": 0.0,
+    "p50_ttft_ms": 22428.92,
+    "p95_ttft_ms": 22428.92,
+    "p50_output_tps": 0.0,
+    "last_source": "live:text_probe",
+    "last_seen": "2026-03-20T10:16:21Z",
+    "last_http_probe_ms": 0.0,
+    "models_api_reachable": false,
+    "last_discovery_source": "",
+    "last_ttft_source": "stream_first_token"
+  },
+  "edge::qwen3-vl-30b-fp8": {
+    "samples": 1,
+    "p50_e2e_ms": 1983.03,
+    "p95_e2e_ms": 1983.03,
+    "p50_ttft_ms": 96.84,
+    "p95_ttft_ms": 96.84,
+    "p50_output_tps": 33.93,
+    "last_source": "live:text_probe",
+    "last_seen": "2026-03-20T10:16:23Z",
+    "last_http_probe_ms": 0.0,
+    "models_api_reachable": false,
+    "last_discovery_source": "",
+    "last_ttft_source": "stream_first_token"
+  },
+  "device::Qwen3-4B-Instruct-2507": {
+    "samples": 1,
+    "p50_e2e_ms": 4767.64,
+    "p95_e2e_ms": 4767.64,
+    "p50_ttft_ms": 324.59,
+    "p95_ttft_ms": 324.59,
+    "p50_output_tps": 11.48,
+    "last_source": "live:text_probe",
+    "last_seen": "2026-03-20T10:16:28Z",
+    "last_http_probe_ms": 0.0,
+    "models_api_reachable": false,
+    "last_discovery_source": "",
+    "last_ttft_source": "stream_first_token"
+  }
+}

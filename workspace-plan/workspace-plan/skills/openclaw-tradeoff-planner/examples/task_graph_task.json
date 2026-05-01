@@ -1,0 +1,47 @@
+{
+  "task_graph": {
+    "stages": [
+      {
+        "id": "perception",
+        "kind": "perception",
+        "data_size_hint": "medium",
+        "requirements": {
+          "vision": 0.9,
+          "ocr": 0.3,
+          "reasoning": 0.2,
+          "realtime": 0.6,
+          "privacy": 0.7,
+          "data_volume": 0.5,
+          "safety": 0.4
+        },
+        "notes": [
+          "replace with real OpenClaw task graphs later"
+        ]
+      },
+      {
+        "id": "reasoning",
+        "kind": "reasoning",
+        "data_size_hint": "small",
+        "requirements": {
+          "reasoning": 1.0,
+          "planning": 0.6,
+          "privacy": 0.4,
+          "cost": 0.4,
+          "safety": 0.5
+        }
+      },
+      {
+        "id": "verification",
+        "kind": "verification",
+        "data_size_hint": "small",
+        "requirements": {
+          "vision": 0.4,
+          "reasoning": 0.3,
+          "realtime": 0.85,
+          "privacy": 0.7,
+          "safety": 0.8
+        }
+      }
+    ]
+  }
+}

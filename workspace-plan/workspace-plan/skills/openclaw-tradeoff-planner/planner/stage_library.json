@@ -1,0 +1,170 @@
+{
+  "templates": [
+    {
+      "id": "privacy_local_multimodal_assistant",
+      "display_name": "隐私敏感的本地多模态辅助任务",
+      "match_keywords": ["隐私敏感", "本地多模态", "本地辅助", "不出本地", "仅本地", "内部多模态"],
+      "signal_boosts": {
+        "vision": 0.62,
+        "multimodal_fusion": 0.70,
+        "privacy": 0.95,
+        "reasoning": 0.68,
+        "cost": 0.55,
+        "data_volume": 0.55
+      },
+      "operations": ["ingest", "perception", "reasoning", "generation", "verification"],
+      "display_overrides": {
+        "perception": "本地多模态解析与信息抽取",
+        "reasoning": "本地辅助判断与建议生成"
+      }
+    },
+    {
+      "id": "remote_medical_image_assistant",
+      "display_name": "远程医疗图像初步分析",
+      "match_keywords": ["远程医疗", "医学图像", "患者影像", "医疗影像", "初步建议", "医学图像分析"],
+      "signal_boosts": {
+        "vision": 0.88,
+        "privacy": 0.96,
+        "safety": 0.90,
+        "reasoning": 0.78,
+        "data_volume": 0.72
+      },
+      "operations": ["ingest", "perception", "reasoning", "generation", "verification"],
+      "display_overrides": {
+        "perception": "医学图像识别与关键信息抽取",
+        "reasoning": "医学信息理解与初步判断",
+        "generation": "初步建议与说明组织"
+      }
+    },
+    {
+      "id": "realtime_voice_assistant",
+      "display_name": "实时语音问答助手",
+      "match_keywords": ["实时语音", "语音问答", "语音助手", "语音交互", "语音命令", "口语问答"],
+      "signal_boosts": {
+        "audio_understanding": 0.92,
+        "realtime": 0.92,
+        "reasoning": 0.64,
+        "planning": 0.42,
+        "privacy": 0.58
+      },
+      "operations": ["ingest", "perception", "reasoning", "generation", "verification"],
+      "display_overrides": {
+        "perception": "语音转录与意图抽取",
+        "generation": "口语化回复组织"
+      }
+    },
+    {
+      "id": "long_document_low_cost_qa",
+      "display_name": "长文档总结与低成本问答",
+      "match_keywords": ["长文档", "多文件", "大量文件", "文档总结", "文档问答", "尽量降低费用", "低成本问答"],
+      "signal_boosts": {
+        "long_context": 0.95,
+        "cost": 0.95,
+        "reasoning": 0.70,
+        "data_volume": 0.82,
+        "privacy": 0.50
+      },
+      "operations": ["ingest", "compression", "reasoning", "generation", "verification"],
+      "display_overrides": {
+        "ingest": "文档接入、切分与索引准备",
+        "compression": "长文档分块与关键信息提取",
+        "reasoning": "长文档理解与问答推理",
+        "generation": "摘要与答案组织"
+      }
+    },
+    {
+      "id": "government_internal_knowledge_assistant",
+      "display_name": "政府/政务内部知识辅助",
+      "match_keywords": ["政府", "政务", "公文", "内部文件", "涉密", "机关内部"],
+      "signal_boosts": {
+        "privacy": 0.98,
+        "long_context": 0.72,
+        "reasoning": 0.68,
+        "cost": 0.58,
+        "data_volume": 0.66
+      },
+      "operations": ["ingest", "compression", "reasoning", "generation", "verification"]
+    },
+    {
+      "id": "bank_internal_document_review",
+      "display_name": "银行/金融内部文档审阅",
+      "match_keywords": ["银行", "金融", "风控", "合规", "审贷", "合同审阅", "内部审阅"],
+      "signal_boosts": {
+        "privacy": 0.96,
+        "safety": 0.86,
+        "reasoning": 0.74,
+        "long_context": 0.64,
+        "data_volume": 0.62
+      },
+      "operations": ["ingest", "compression", "reasoning", "generation", "verification"]
+    },
+    {
+      "id": "factory_video_inspection",
+      "display_name": "工厂视频巡检与告警辅助",
+      "match_keywords": ["工厂", "巡检", "视频巡检", "监控视频", "工业相机", "产线"],
+      "signal_boosts": {
+        "vision": 0.82,
+        "realtime": 0.84,
+        "data_volume": 0.90,
+        "privacy": 0.62,
+        "reasoning": 0.56
+      },
+      "operations": ["ingest", "perception", "reasoning", "generation", "verification"],
+      "display_overrides": {
+        "perception": "视频画面识别与异常抽取",
+        "verification": "异常复核与告警确认"
+      }
+    },
+    {
+      "id": "public_cloud_friendly_assistant",
+      "display_name": "公开知识型问答/内容生成",
+      "match_keywords": ["公开知识", "内容生成", "营销文案", "公开问答", "对外内容"],
+      "signal_boosts": {
+        "reasoning": 0.62,
+        "generation": 0.85,
+        "privacy": 0.20,
+        "cost": 0.42,
+        "data_volume": 0.20
+      },
+      "operations": ["reasoning", "generation", "verification"]
+    },
+    {
+      "id": "sim_robot_observe_and_grasp_plan",
+      "display_name": "模拟机械臂观察桌面与抓取规划",
+      "match_keywords": ["机械臂", "观察桌面", "抓取步骤", "抓取规划", "桌面物体"],
+      "signal_boosts": {
+        "vision": 0.78,
+        "planning": 0.84,
+        "tool_use": 0.82,
+        "realtime": 0.72,
+        "privacy": 0.48,
+        "reasoning": 0.66
+      },
+      "operations": ["ingest", "perception", "reasoning", "planning", "verification"],
+      "display_overrides": {
+        "perception": "桌面场景理解与目标识别",
+        "planning": "抓取步骤与动作规划"
+      }
+    },
+    {
+      "id": "large_scale_enterprise_meeting_assistant",
+      "display_name": "企业会议转写与总结（规模化）",
+      "match_keywords": ["企业会议", "公司会议", "会议转写", "会议总结", "会议纪要", "行动项", "大量用户", "高并发会议"],
+      "signal_boosts": {
+        "audio_understanding": 0.86,
+        "long_context": 0.74,
+        "cost": 0.90,
+        "privacy": 0.84,
+        "data_volume": 0.84,
+        "realtime": 0.58
+      },
+      "operations": ["ingest", "perception", "compression", "reasoning", "generation", "verification"],
+      "display_overrides": {
+        "perception": "会议语音转写与发言抽取",
+        "compression": "转写文本切分与关键信息提取",
+        "reasoning": "长上下文理解与关键点归纳",
+        "generation": "会议纪要与行动项整理"
+      }
+    }
+  ]
+}

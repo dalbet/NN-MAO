@@ -1,0 +1,7 @@
+{
+  "task": "Use OpenClaw for a new privacy-sensitive multimodal assistance task that may involve image understanding, reasoning, and low-latency verification.",
+  "constraints": {
+    "privacy": "high",
+    "budget": "medium"
+  }
+}
